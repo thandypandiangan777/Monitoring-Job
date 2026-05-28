@@ -1,0 +1,277 @@
+
+{
+  "entities": {
+    "PanelInspection": {
+      "title": "Panel Inspection",
+      "description": "Digital record of an electrical panel maintenance and safety inspection.",
+      "type": "object",
+      "properties": {
+        "location": { "type": "string" },
+        "building": { "type": "string" },
+        "inspectionDate": { "type": "string", "format": "date" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "panelId": { "type": "string" },
+        "voltage": { "type": "number" },
+        "capacity": { "type": "number" },
+        "status": { "type": "string", "enum": ["Active", "Maintenance", "Off"] },
+        "duration": { "type": "number" },
+        "checklist": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "number" },
+              "item": { "type": "string" },
+              "status": { "type": "string", "enum": ["Pass", "Fail", "N/A"] },
+              "notes": { "type": "string" },
+              "value": { "type": "string" }
+            }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "totalItems": { "type": "number" },
+            "itemsPass": { "type": "number" },
+            "itemsFail": { "type": "number" },
+            "complianceScore": { "type": "number" },
+            "overallStatus": { "type": "string" },
+            "criticalFindings": { "type": "string" },
+            "actionItems": { "type": "string" }
+          }
+        },
+        "signatures": {
+          "type": "object",
+          "properties": {
+            "technician": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "id": { "type": "string" },
+                "date": { "type": "string" }
+              }
+            },
+            "supervisor": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "id": { "type": "string" },
+                "date": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "required": ["location", "panelId", "inspectionDate"]
+    },
+    "GensetInspection": {
+      "title": "Genset Inspection",
+      "description": "Quarterly maintenance checklist for industrial generators.",
+      "type": "object",
+      "properties": {
+        "docNumber": { "type": "string" },
+        "year": { "type": "number" },
+        "period": { "type": "string" },
+        "inspectionDate": { "type": "string", "format": "date" },
+        "picName": { "type": "string" },
+        "jabatan": { "type": "string" },
+        "location": { "type": "string" },
+        "selectedUnit": { "type": "string", "enum": ["Genset 1", "Genset 2"] },
+        "checklist": {
+          "type": "object",
+          "patternProperties": {
+            "^[A-E][0-9]+$": {
+              "type": "object",
+              "properties": {
+                "unitStatus": { "type": "string", "enum": ["OK", "Temuan", "N/A"] },
+                "panelStatus": { "type": "string", "enum": ["OK", "Temuan", "N/A"] },
+                "keterangan": { "type": "string" }
+              }
+            }
+          }
+        },
+        "recommendations": {
+          "type": "object",
+          "properties": {
+            "findingsUnit1": { "type": "string" },
+            "findingsUnit2": { "type": "string" },
+            "actionPlan": { "type": "string" }
+          }
+        }
+      },
+      "required": ["inspectionDate", "picName", "selectedUnit"]
+    },
+    "GensetOperationalLog": {
+      "title": "Genset Operational Log",
+      "description": "Daily or shift-based log for generator operations and test runs.",
+      "type": "object",
+      "properties": {
+        "docNumber": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "shift": { "type": "string", "enum": ["Pagi", "Sore", "Malam"] },
+        "unitId": { "type": "string" },
+        "technician": { "type": "string" },
+        "contact": { "type": "string" },
+        "location": { "type": "string" },
+        "purpose": { "type": "string", "enum": ["PLN Padam", "Test Rutin", "Emergency", "Lainnya"] },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "duration": { "type": "number" },
+        "voltages": {
+          "type": "object",
+          "properties": {
+            "l1_l2": { "type": "string" },
+            "l2_l3": { "type": "string" },
+            "l3_l1": { "type": "string" },
+            "l1_n": { "type": "string" },
+            "l2_n": { "type": "string" },
+            "l3_n": { "type": "string" }
+          }
+        },
+        "currents": {
+          "type": "object",
+          "properties": {
+            "l1": { "type": "string" },
+            "l2": { "type": "string" },
+            "l3": { "type": "string" }
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "frequency": { "type": "string" },
+            "rpm": { "type": "string" },
+            "hourMeter": { "type": "string" },
+            "batteryVoltage": { "type": "string" },
+            "oilPressure": { "type": "string" },
+            "engineTemp": { "type": "string" }
+          }
+        },
+        "fuel": {
+          "type": "object",
+          "properties": {
+            "initial": { "type": "string" },
+            "final": { "type": "string" },
+            "consumption": { "type": "string" }
+          }
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "general": { "type": "string", "enum": ["Normal", "Perhatian", "Abnormal"] },
+            "oil": { "type": "string", "enum": ["Cukup", "Perlu Tambah", "Rendah Kritis"] },
+            "coolant": { "type": "string", "enum": ["Normal", "Perlu Tambah", "Rendah Kritis"] },
+            "fuelLevel": { "type": "string", "enum": ["≥ 75%", "50–75%", "< 50%"] },
+            "airFilter": { "type": "string", "enum": ["Bersih", "Perlu Cek", "Perlu Ganti"] },
+            "leaks": { "type": "string" }
+          }
+        },
+        "notes": { "type": "string" }
+      },
+      "required": ["date", "unitId", "technician"]
+    },
+    "TransformerInspection": {
+      "title": "Transformer & Cubicle Inspection",
+      "description": "Quarterly maintenance record for 20kV distribution transformers and cubicles.",
+      "type": "object",
+      "properties": {
+        "location": { "type": "string" },
+        "period": { "type": "string" },
+        "inspectionDate": { "type": "string", "format": "date" },
+        "equipmentId": { "type": "string" },
+        "rating": { "type": "string" },
+        "technician": { "type": "string" },
+        "supervisor": { "type": "string" },
+        "checklist": {
+          "type": "object",
+          "patternProperties": {
+            "^[0-9]+$": {
+              "type": "object",
+              "properties": {
+                "trafoStatus": { "type": "string", "enum": ["OK", "Temuan", "N/A"] },
+                "kubikel1Status": { "type": "string", "enum": ["OK", "Temuan", "N/A"] },
+                "kubikel2Status": { "type": "string", "enum": ["OK", "Temuan", "N/A"] },
+                "notes": { "type": "string" },
+                "value": { "type": "string" }
+              }
+            }
+          }
+        },
+        "findingsTrafo": { "type": "string" },
+        "findingsKubikel": { "type": "string" }
+      },
+      "required": ["equipmentId", "inspectionDate", "technician"]
+    },
+    "CapacitorBankInspection": {
+      "title": "Capacitor Bank Inspection",
+      "description": "Quarterly maintenance record for 800 kVAR Capacitor Bank panels.",
+      "type": "object",
+      "properties": {
+        "location": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "period": { "type": "string" },
+        "panelId": { "type": "string" },
+        "totalCapacity": { "type": "number" },
+        "nominalVoltage": { "type": "number" },
+        "steps": {
+          "type": "object",
+          "patternProperties": {
+            "^[0-9]+$": {
+              "type": "object",
+              "properties": {
+                "physicalStatus": { "type": "string", "enum": ["Pass", "Fail", "N/A"] },
+                "v_a_value": { "type": "string" },
+                "tempValue": { "type": "string" },
+                "contactorStatus": { "type": "string", "enum": ["Pass", "Fail", "N/A"] },
+                "fuseL1": { "type": "string" },
+                "fuseL2": { "type": "string" },
+                "fuseL3": { "type": "string" },
+                "lampStatus": { "type": "string", "enum": ["Pass", "Fail", "N/A"] },
+                "notes": { "type": "string" }
+              }
+            }
+          }
+        },
+        "displayMonitoring": {
+          "type": "object",
+          "properties": {
+            "panelCondition": { "type": "string", "enum": ["Pass", "Fail", "N/A"] },
+            "voltageAccuracy": { "type": "string" },
+            "currentAccuracy": { "type": "string" },
+            "powerFactor": { "type": "string" },
+            "temperatureDisplay": { "type": "string" }
+          }
+        },
+        "findings": { "type": "string" },
+        "actionPlan": { "type": "string" }
+      },
+      "required": ["location", "date", "panelId"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/inspections": {
+      "schema": "#/backend/entities/PanelInspection",
+      "description": "Collection of panel inspection reports."
+    },
+    "/genset-inspections": {
+      "schema": "#/backend/entities/GensetInspection",
+      "description": "Quarterly generator maintenance logs."
+    },
+    "/genset-logs": {
+      "schema": "#/backend/entities/GensetOperationalLog",
+      "description": "Daily operational and test logs for generators."
+    },
+    "/transformer-inspections": {
+      "schema": "#/backend/entities/TransformerInspection",
+      "description": "Quarterly transformer and cubicle maintenance logs."
+    },
+    "/capacitor-bank-inspections": {
+      "schema": "#/backend/entities/CapacitorBankInspection",
+      "description": "Quarterly capacitor bank maintenance logs."
+    }
+  }
+}

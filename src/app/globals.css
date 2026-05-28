@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 229 16% 12%;
+    --foreground: 210 20% 98%;
+    --card: 229 16% 15%;
+    --card-foreground: 210 20% 98%;
+    --popover: 229 16% 12%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 225 100% 64%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 229 16% 20%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 229 16% 25%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 197 90% 45%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 229 16% 22%;
+    --input: 229 16% 22%;
+    --ring: 225 100% 64%;
+    --radius: 0.75rem;
+    --chart-1: 225 100% 64%;
+    --chart-2: 197 90% 45%;
+    --chart-3: 160 60% 45%;
+    --chart-4: 30 80% 55%;
+    --chart-5: 280 65% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline tracking-tight;
+  }
+}
+
+.high-contrast-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.electric-glow {
+  box-shadow: 0 0 15px rgba(71, 117, 255, 0.3);
+}
+
+.safety-glow {
+  box-shadow: 0 0 15px rgba(11, 158, 217, 0.3);
+}

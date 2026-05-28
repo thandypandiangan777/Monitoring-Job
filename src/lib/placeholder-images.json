@@ -1,0 +1,28 @@
+{
+  "placeholderImages": [
+    {
+      "id": "transformer-1",
+      "description": "Industrial electrical transformer station",
+      "imageUrl": "https://picsum.photos/seed/elec1/800/600",
+      "imageHint": "electrical transformer"
+    },
+    {
+      "id": "breaker-panel",
+      "description": "High voltage circuit breaker panel",
+      "imageUrl": "https://picsum.photos/seed/elec2/800/600",
+      "imageHint": "circuit breaker"
+    },
+    {
+      "id": "technician-working",
+      "description": "Technician inspecting electrical equipment",
+      "imageUrl": "https://picsum.photos/seed/elec3/800/600",
+      "imageHint": "electrical maintenance"
+    },
+    {
+      "id": "rs-advent-logo",
+      "description": "RS Advent Bandung Official Logo",
+      "imageUrl": "https://i.ibb.co/9gXWp7n/logo-rs-advent.png",
+      "imageHint": "medical logo"
+    }
+  ]
+}
